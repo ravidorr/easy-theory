@@ -3,6 +3,14 @@
 All notable changes to Easy in theory (קל בתיאוריה) are documented here.
 Historical release headings were normalized from their changelog categories: `Added` releases receive a minor increment, except for a clearly test-only addition; all other categories receive a patch increment. No historical major increment was inferred. One stable SemVer increment and one top-level entry per PR are enforced by the pre-push hook; individual commits within a PR do not bump.
 
+## [0.59.5] - 2026-12-04
+
+### Changed
+
+- Ignored `glob` in `.github/dependabot.yml`. The only vulnerable copy (13.0.6, GHSA-qxr8-q827-836c) is the dev-only one pinned by `htmlhint`, which has no release allowing the patched 14.0.6, so Dependabot's security-update job could not resolve a fix. Production already resolves `glob` 14.0.6.
+
+---
+
 ## [0.59.4] - 2026-11-19
 
 ### Changed
