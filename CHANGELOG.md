@@ -3,6 +3,14 @@
 All notable changes to Easy in theory (קל בתיאוריה) are documented here.
 Historical release headings were normalized from their changelog categories: `Added` releases receive a minor increment, except for a clearly test-only addition; all other categories receive a patch increment. No historical major increment was inferred. One stable SemVer increment and one top-level entry per PR are enforced by the pre-push hook; individual commits within a PR do not bump.
 
+## [0.59.6] - 2026-12-04
+
+### Security
+
+- Refreshed `pnpm-lock.yaml` to clear Dependabot alerts: `cross-spawn` 7.0.6 to 7.1.2 (command and argument injection on Windows), `terser` 5.51.2 to 5.51.4 (sourcemap `sourcesContent` leak), and `minimatch` 10.2.6 to 11.0.10 via `typescript-eslint` 8.74. The one remaining `minimatch` 10.2.5 is dev-only, pinned through `htmlhint` and `glob` 13, and has no upstream fix.
+
+---
+
 ## [0.59.5] - 2026-12-04
 
 ### Changed
