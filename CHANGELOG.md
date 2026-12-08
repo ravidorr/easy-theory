@@ -3,6 +3,14 @@
 All notable changes to Easy in theory (קל בתיאוריה) are documented here.
 Historical release headings were normalized from their changelog categories: `Added` releases receive a minor increment, except for a clearly test-only addition; all other categories receive a patch increment. No historical major increment was inferred. One stable SemVer increment and one top-level entry per PR are enforced by the pre-push hook; individual commits within a PR do not bump.
 
+## [0.59.8] - 2026-12-08
+
+### Security
+
+- Added an `htmlhint>glob` override (`^14.0.6`) to clear Dependabot alert 123 (`glob` 13.0.6, absolute `ignore` pattern bypass when the path contains braces). `htmlhint` 1.9.2 still declares `glob` `^13.0.6`, so the dev-only copy could not move on its own; `lint:html` passes on 14.0.6. This also drops the last dev-only `minimatch` 10.x. Remove the override once `htmlhint` ships a release that allows `glob` 14.
+
+---
+
 ## [0.59.7] - 2026-12-08
 
 ### Security
