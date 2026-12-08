@@ -3,6 +3,14 @@
 All notable changes to Easy in theory (קל בתיאוריה) are documented here.
 Historical release headings were normalized from their changelog categories: `Added` releases receive a minor increment, except for a clearly test-only addition; all other categories receive a patch increment. No historical major increment was inferred. One stable SemVer increment and one top-level entry per PR are enforced by the pre-push hook; individual commits within a PR do not bump.
 
+## [0.59.7] - 2026-12-08
+
+### Security
+
+- Added a `glob@14>minimatch` override (`^11.0.10`) to clear Dependabot alert 122 (`minimatch` 11.0.8, shared matcher cache key bypass), pulled in by `glob` 14.0.6 via `@sentry/nextjs`. Remove the override once Sentry's `glob` range resolves `minimatch` 11.0.10 on its own.
+
+---
+
 ## [0.59.6] - 2026-12-04
 
 ### Security
