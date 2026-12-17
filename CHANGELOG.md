@@ -3,6 +3,14 @@
 All notable changes to Easy in theory (קל בתיאוריה) are documented here.
 Historical release headings were normalized from their changelog categories: `Added` releases receive a minor increment, except for a clearly test-only addition; all other categories receive a patch increment. No historical major increment was inferred. One stable SemVer increment and one top-level entry per PR are enforced by the pre-push hook; individual commits within a PR do not bump.
 
+## [0.59.9] - 2026-12-17
+
+### Security
+
+- Cleared Dependabot alert 124 (`vite` network-exposed development server permits remote code execution, critical): bumped the direct `vite` devDependency range to `^8.3.7`, which resolves 8.4.4. Also refreshed `zod` 4.6.5 to 4.6.7 (memory exhaustion on oversized input) and deduped `semver` 6.3.1 to 6.3.2 (regular expression denial of service) so `pnpm audit` reports no known vulnerabilities. No overrides were needed.
+
+---
+
 ## [0.59.8] - 2026-12-08
 
 ### Security
