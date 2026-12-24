@@ -3,6 +3,14 @@
 All notable changes to Easy in theory (קל בתיאוריה) are documented here.
 Historical release headings were normalized from their changelog categories: `Added` releases receive a minor increment, except for a clearly test-only addition; all other categories receive a patch increment. No historical major increment was inferred. One stable SemVer increment and one top-level entry per PR are enforced by the pre-push hook; individual commits within a PR do not bump.
 
+## [0.59.10] - 2026-12-24
+
+### Security
+
+- Cleared two transitive dev dependency advisories by refreshing the lockfile: `parse5` 8.0.1 to 8.1.1 (GHSA-wp8c-jm64-5g84, denial of service, via `jsdom`) and `postcss-selector-parser` 7.1.6 to 7.2.1 (GHSA-67xj-gfww-g738, CPU exhaustion, via `stylelint`). `pnpm audit` reports no known vulnerabilities. No overrides were needed.
+
+---
+
 ## [0.59.9] - 2026-12-17
 
 ### Security
