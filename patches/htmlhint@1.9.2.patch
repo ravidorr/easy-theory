@@ -1,0 +1,34 @@
+diff --git a/dist/cli/htmlhint.js b/dist/cli/htmlhint.js
+index 1b11f540d9ca42ccf12106be9abb30b76fc297cb..56591b2e6836a3a611ef90086998756318d0f5b7 100644
+--- a/dist/cli/htmlhint.js
++++ b/dist/cli/htmlhint.js
+@@ -321,23 +321,21 @@ function walkPath(globInfo, callback, onFinish) {
+             arrIgnores.push(pattern);
+         });
+     }
+-    const walk = (0, glob_1.globStream)(pattern, {
++    (0, glob_1.glob)(pattern, {
+         cwd: base,
+         dot: false,
+         ignore: arrIgnores,
+         nodir: true,
+-    });
+-    walk.on('data', (file) => {
++    }).then((files) => {
+         base = base.replace(/^.\//, '');
+         if (path_1.sep !== '/') {
+             base = base.replace(/\//g, path_1.sep);
+         }
+-        callback(base + file);
+-    });
+-    walk.on('end', () => {
++        files.forEach((file) => {
++            callback(base + file);
++        });
+         onFinish();
+-    });
+-    walk.on('error', () => {
++    }, () => {
+         onFinish();
+     });
+ }

@@ -3,6 +3,16 @@
 All notable changes to Easy in theory (קל בתיאוריה) are documented here.
 Historical release headings were normalized from their changelog categories: `Added` releases receive a minor increment, except for a clearly test-only addition; all other categories receive a patch increment. No historical major increment was inferred. One stable SemVer increment and one top-level entry per PR are enforced by the pre-push hook; individual commits within a PR do not bump.
 
+## [0.59.12] - 2026-12-31
+
+### Security
+
+- Cleared Dependabot alerts 128 to 132. `js-yaml` 4.3.2 to 4.3.3 (GHSA-2xrw-5p2q-h55j, uncontrolled resource consumption) through the `@eslint/eslintrc>js-yaml` override and a lockfile update. `glob` 14.0.6 to 15.0.20 (GHSA-w4g8-mp59-hhc3, GHSA-ph72-6qx5-m2gq, GHSA-c2rc-mfgr-7g6v and GHSA-hp5p-9wvv-f553, ignore pattern bypasses) through `htmlhint>glob` and `@sentry/bundler-plugins>glob` overrides, because two of the advisories have no patched 14.x release. Removed the `glob@14>minimatch` override, which no longer matches anything.
+- Patched `htmlhint` 1.9.2 (`patches/htmlhint@1.9.2.patch`) to use `glob()` instead of `globStream()`, which `glob` 15 removed. Drop the patch and override once `htmlhint` supports a patched `glob`.
+- Known limitation: `@sentry/bundler-plugins` declares `glob` 14, and its source map upload filter throws under `glob` 15. This app does not use `withSentryConfig`, so the filter never runs. Resolve this before enabling Sentry source map upload.
+
+---
+
 ## [0.59.11] - 2026-12-31
 
 ### Security
