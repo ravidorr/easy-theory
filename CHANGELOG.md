@@ -3,6 +3,14 @@
 All notable changes to Easy in theory (קל בתיאוריה) are documented here.
 Historical release headings were normalized from their changelog categories: `Added` releases receive a minor increment, except for a clearly test-only addition; all other categories receive a patch increment. No historical major increment was inferred. One stable SemVer increment and one top-level entry per PR are enforced by the pre-push hook; individual commits within a PR do not bump.
 
+## [0.59.11] - 2026-12-31
+
+### Security
+
+- Cleared Dependabot alert 127 (`minimatch`, superlinear compile-time CPU denial of service, GHSA-p9q2-3w37-w9wr) by moving every `minimatch` 11.x copy from 11.0.10 to 11.0.31, and raised the `glob@14>minimatch` override floor to `^11.0.25` so the patched range cannot regress. The `brace-expansion` 5.x and `@isaacs/nonrecursive-glob-match` dependencies of `minimatch` moved with it.
+
+---
+
 ## [0.59.10] - 2026-12-24
 
 ### Security
